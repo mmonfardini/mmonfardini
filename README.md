@@ -32,7 +32,7 @@ If you're working on something cool, [hit me up](https://docs.google.com/documen
 
 Reads each project from Google Drive, checks it against the funding call's rules and tells the consultant what is missing before submission and after approval.
 
-- FastAPI, React, RAG over 221 projects, Claude
+- FastAPI, React, RAG over 221 projects
 - Funding-call rules edited by the team through propose, review, test and publish, with no deploy
 - 68 PRs since September · 829 tests · mutation tested
 
