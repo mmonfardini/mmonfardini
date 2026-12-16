@@ -32,23 +32,52 @@ If you're working on something cool, [hit me up](https://docs.google.com/documen
 
 Reads each project from Google Drive, checks it against the funding call's rules and tells the consultant what is missing before submission and after approval.
 
-- FastAPI, React, RAG over 221 projects
+- FastAPI, React, RAG over 221 projects, Claude
 - Funding-call rules edited by the team through propose, review, test and publish, with no deploy
-- 68 PRs since September · 829 tests · mutation tested
+- 829 backend and 188 front-end tests, plus 168 browser checks against a mocked API · all on every PR, mutation tested
 
 ### Balcão · internal operations platform
 
 Time tracking, CRM and document control for the funding team, replacing spreadsheets.
 
 - Next.js, PostgreSQL (RLS, triggers), Pipedrive and Google Drive sync
-- 212 PRs since July · CI/CD with automatic deploy after merge
+- 1,714 unit tests and 39 browser e2e tests against a mocked API · run before every push and on every PR · automatic deploy after merge
 
 ### Engineering standards
 
-- TDD with property-based tests and mutation testing per branch
-- Every change regressed against production data before merge
-- Database migrations shipped with a dry-run and a tested undo
-- AI code review in two passes on every PR; a human merges
+- **Test-first:** TDD with property-based tests, plus mutation testing on every branch
+- **Regression against production data** before every merge: same inputs, prod vs branch, and the only diff allowed is the one the PR promises
+- **Database migrations** ship with a dry-run and a tested undo
+- **AI code review in two passes** on every PR, then a human (also known as me) reviews it again and merges
+
+<details>
+<summary><b>How the AI code review works</b></summary>
+
+<br>
+
+```mermaid
+flowchart LR
+    PR([Pull request]) --> G{Rules gate<br/>10 checks in CI}
+    G -- fails --> PR
+    G -- passes --> A[Reviewer A<br/>data flow and security]
+    G -- passes --> B[Reviewer B<br/>edge cases and failures]
+    A --> X{Cross-check<br/>reproduction required}
+    B --> X
+    X -- confirmed --> T[Red test, fix,<br/>mutation testing]
+    T -- next round --> PR
+    X -- outside the PR --> K[Ticket]
+    X -- nothing left --> H([Human review<br/>and merge])
+```
+
+1. **Rules gate:** 10 checks in CI before anyone reads the code (schema regenerated with migrations, grants, tests, no secrets, ticket, changelog, PR description, commit title).
+2. **Two reviewers, clean context:** each reads the diff and the full files it touches, with a different lens.
+3. **No reproduction, no finding:** every finding needs a concrete input and the wrong result it produces; style is a nit.
+4. **Cross-check:** only what both reviewers agree on is posted; a reviewer that can't show what it checked returns *inconclusive*, never "looks good".
+5. **Red test first:** a confirmed finding becomes a failing test, then the fix, then mutation testing again.
+6. **Stopping rule:** findings on code the PR didn't touch become tickets; declined findings are justified in the PR.
+7. **Bots never approve or block:** a human reads it all and merges.
+
+</details>
 
 ## Stack
 
