@@ -28,15 +28,15 @@ If you're working on something cool, [hit me up](https://docs.google.com/documen
   </tr>
 </table>
 
-### Copilot · AI auditor for innovation grant proposals
+### Copilot - AI auditor for innovation grant proposals
 
 Reads each project from Google Drive, checks it against the funding call's rules and tells the consultant what is missing before submission and after approval.
 
-- FastAPI, React, RAG over 221 projects, Claude
+- FastAPI, React, RAG over 221 projects
 - Funding-call rules edited by the team through propose, review, test and publish, with no deploy
 - 829 backend and 188 front-end tests, plus 168 browser checks against a mocked API · all on every PR, mutation tested
 
-### Balcão · internal operations platform
+### Balcão - internal operations platform
 
 Time tracking, CRM and document control for the funding team, replacing spreadsheets.
 
@@ -48,10 +48,10 @@ Time tracking, CRM and document control for the funding team, replacing spreadsh
 - **Test-first:** TDD with property-based tests, plus mutation testing on every branch
 - **Regression against production data** before every merge: same inputs, prod vs branch, and the only diff allowed is the one the PR promises
 - **Database migrations** ship with a dry-run and a tested undo
-- **AI code review in two passes** on every PR, then a human (also known as me) reviews it again and merges
+- **AI code review in two passes** on every PR, then a human (also known as me, duh) reviews it again (and again, and again) and merges
 
 <details>
-<summary><b>How the AI code review works</b></summary>
+<summary><b>How the AI code review works on my side</b></summary>
 
 <br>
 
