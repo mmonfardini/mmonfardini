@@ -150,8 +150,15 @@ flowchart LR
 
 ## Open source
 
-**[cait-sith](https://github.com/mmonfardini/cait-sith)** · pluggable Google Chat bot with an optional RAG pipeline. One `config.yaml`, custom handlers, Docker-ready. <p>
-**[gba-native](https://github.com/mmonfardini/gba-native)** · turns gba games into native Windows programs. Game selector, smoothing filter, remappable controls. </p>
+<table>
+  <tr>
+    <td width="50%"><a href="https://github.com/mmonfardini/cait-sith"><img src="img/cait-sith.png" alt="Cait Sith: Google Chat bot for any LLM, with optional RAG"></a></td>
+    <td width="50%"><a href="https://github.com/mmonfardini/gba-native"><img src="img/gba-native.png" alt="GBA Native: turns GBA games into native Windows programs"></a></td>
+  </tr>
+</table>
+
+**[Cait Sith](https://github.com/mmonfardini/cait-sith)** · pluggable Google Chat bot with an optional RAG pipeline. One `config.yaml`, custom handlers, Docker-ready. <p>
+**[GBA Native](https://github.com/mmonfardini/gba-native)** · turns gba games into native Windows programs. Game selector, smoothing filter, remappable controls. </p>
 
 ---
 
